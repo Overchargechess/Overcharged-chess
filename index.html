@@ -6374,13 +6374,13 @@ window.VAULT={pack:pack,parse:parse,apply:apply,mirror:mirror};
 (function(){
 var CFG={url:'https://ilhnjtsdlsusndmrccxb.supabase.co',key:'sb_publishable_0ApG_5sZI-txaDCeLBl8Fg_vMRCJy5P'};
 var T={
- en:{h:'Account',sub:'Play rated online games and keep your progress in the cloud.',guest:'Play as guest',google:'Continue with Google',link:'Link Google',out:'Sign out',out2:'Tap again to sign out',outG:'Guest account will be lost. Tap again to sign out',sw:'Sign in to another account',sw2:'Switch account',wait:'Signing you in…',noAnon:'Guest sign-in is turned off on the server. Please continue with Google.',linkTaken:'This Google account already exists. Use «Sign in to another account» to switch to it.',gst:'Guest',ggl:'Google',rc:'Classic rating',rx:'Chaos rating',off:'Online is unavailable right now. Check your connection.',af:'Sign-in failed',guestNote:'A guest account lives on this device. Link Google to keep it safe.',
+ en:{h:'Account',sub:'Play rated online games and keep your progress in the cloud.',guest:'Play as guest',google:'Continue with Google',link:'Link Google',out:'Sign out',out2:'Tap again to sign out',outG:'Guest account will be lost. Tap again to sign out',sw:'Sign in to another account',sw2:'Switch account',lkT:'Link Google',lkB:'Your guest account, with all its crystals and skins, will be attached to the Google account you choose.',lkW:'If that Google account is already registered in the game, linking is not possible. You need a Google account that has not been used here yet.',lkGo:'Continue',lkNo:'Cancel',wait:'Signing you in…',noAnon:'Guest sign-in is turned off on the server. Please continue with Google.',linkTaken:'This Google account is already registered, so a guest account can’t be linked to it. Use a Google account that has not been used in the game yet.',noLink:'Linking Google is turned off on the server (Supabase: Allow manual linking).',gst:'Guest',ggl:'Google',rc:'Classic rating',rx:'Chaos rating',off:'Online is unavailable right now. Check your connection.',af:'Sign-in failed',guestNote:'A guest account lives on this device. Link Google to keep it safe.',
   s1:'Searching for an opponent…',sk:{classic:'Classic',chaos:'Chaos'},cancel:'Cancel',none:'No opponent found. Try again in a minute.',conn:'Connecting to the opponent…',nconn:'Could not connect to the opponent.',
   lb:'Top players',lbc:'Classic',lbx:'Chaos',lbIn:'Sign in to see the leaderboard.',lbE:'No rated games yet. Be the first!',rate:'Rating',unr:'This game was not rated.',left:'Opponent disconnected — you win.',gp:'games'},
- ru:{h:'Аккаунт',sub:'Играйте рейтинговые партии онлайн и храните прогресс в облаке.',guest:'Играть как гость',google:'Войти через Google',link:'Привязать Google',out:'Выйти',out2:'Нажмите ещё раз, чтобы выйти',outG:'Гостевой аккаунт будет потерян. Нажмите ещё раз, чтобы выйти',sw:'Войти в другой аккаунт',sw2:'Сменить аккаунт',wait:'Входим…',noAnon:'Гостевой вход отключён на сервере. Войдите через Google.',linkTaken:'Этот Google-аккаунт уже существует. Нажмите «Войти в другой аккаунт», чтобы переключиться на него.',gst:'Гость',ggl:'Google',rc:'Рейтинг (классика)',rx:'Рейтинг (хаос)',off:'Онлайн сейчас недоступен. Проверьте соединение.',af:'Не удалось войти',guestNote:'Гостевой аккаунт живёт на этом устройстве. Привяжите Google, чтобы не потерять его.',
+ ru:{h:'Аккаунт',sub:'Играйте рейтинговые партии онлайн и храните прогресс в облаке.',guest:'Играть как гость',google:'Войти через Google',link:'Привязать Google',out:'Выйти',out2:'Нажмите ещё раз, чтобы выйти',outG:'Гостевой аккаунт будет потерян. Нажмите ещё раз, чтобы выйти',sw:'Войти в другой аккаунт',sw2:'Сменить аккаунт',lkT:'Привязать Google',lkB:'Ваш гостевой аккаунт со всеми кристаллами и скинами будет привязан к выбранному Google-аккаунту.',lkW:'Если такой Google-аккаунт уже зарегистрирован в игре, привязать к нему гостевой аккаунт невозможно. Нужен ещё не зарегистрированный Google-аккаунт.',lkGo:'Продолжить',lkNo:'Отмена',wait:'Входим…',noAnon:'Гостевой вход отключён на сервере. Войдите через Google.',linkTaken:'Этот Google-аккаунт уже зарегистрирован, поэтому привязать к нему гостевой аккаунт нельзя. Нужен Google-аккаунт, который ещё не использовался в игре.',noLink:'Привязка Google отключена на сервере (Supabase: Allow manual linking).',gst:'Гость',ggl:'Google',rc:'Рейтинг (классика)',rx:'Рейтинг (хаос)',off:'Онлайн сейчас недоступен. Проверьте соединение.',af:'Не удалось войти',guestNote:'Гостевой аккаунт живёт на этом устройстве. Привяжите Google, чтобы не потерять его.',
   s1:'Ищем соперника…',sk:{classic:'Классика',chaos:'Хаос'},cancel:'Отмена',none:'Соперник не найден. Попробуйте через минуту.',conn:'Подключаемся к сопернику…',nconn:'Не удалось подключиться к сопернику.',
   lb:'Лучшие игроки',lbc:'Классика',lbx:'Хаос',lbIn:'Войдите, чтобы увидеть таблицу лидеров.',lbE:'Рейтинговых партий пока нет. Станьте первым!',rate:'Рейтинг',unr:'Эта партия не засчитана в рейтинг.',left:'Соперник отключился — победа ваша.',gp:'партий'},
- tr:{h:'Hesap',sub:'Çevrimiçi dereceli oyun oyna, ilerlemeni bulutta sakla.',guest:'Misafir olarak oyna',google:'Google ile devam et',link:'Google bağla',out:'Çıkış yap',out2:'Çıkmak için tekrar dokun',outG:'Misafir hesap kaybolacak. Çıkmak için tekrar dokun',sw:'Başka hesaba giriş yap',sw2:'Hesap değiştir',wait:'Giriş yapılıyor…',noAnon:'Misafir girişi sunucuda kapalı. Lütfen Google ile devam et.',linkTaken:'Bu Google hesabı zaten var. Ona geçmek için «Başka hesaba giriş yap» düğmesine bas.',gst:'Misafir',ggl:'Google',rc:'Klasik puan',rx:'Kaos puanı',off:'Çevrimiçi şu an kullanılamıyor. Bağlantını kontrol et.',af:'Giriş başarısız',guestNote:'Misafir hesap bu cihazda durur. Kaybetmemek için Google bağla.',
+ tr:{h:'Hesap',sub:'Çevrimiçi dereceli oyun oyna, ilerlemeni bulutta sakla.',guest:'Misafir olarak oyna',google:'Google ile devam et',link:'Google bağla',out:'Çıkış yap',out2:'Çıkmak için tekrar dokun',outG:'Misafir hesap kaybolacak. Çıkmak için tekrar dokun',sw:'Başka hesaba giriş yap',sw2:'Hesap değiştir',lkT:'Google bağla',lkB:'Misafir hesabın, tüm kristalleri ve kostümleriyle birlikte seçtiğin Google hesabına bağlanacak.',lkW:'Bu Google hesabı oyunda zaten kayıtlıysa misafir hesabı ona bağlamak mümkün değil. Burada henüz kullanılmamış bir Google hesabı gerekir.',lkGo:'Devam et',lkNo:'İptal',wait:'Giriş yapılıyor…',noAnon:'Misafir girişi sunucuda kapalı. Lütfen Google ile devam et.',linkTaken:'Bu Google hesabı zaten kayıtlı, bu yüzden misafir hesap ona bağlanamaz. Oyunda henüz kullanılmamış bir Google hesabı gerekir.',noLink:'Google bağlama sunucuda kapalı (Supabase: Allow manual linking).',gst:'Misafir',ggl:'Google',rc:'Klasik puan',rx:'Kaos puanı',off:'Çevrimiçi şu an kullanılamıyor. Bağlantını kontrol et.',af:'Giriş başarısız',guestNote:'Misafir hesap bu cihazda durur. Kaybetmemek için Google bağla.',
   s1:'Rakip aranıyor…',sk:{classic:'Klasik',chaos:'Kaos'},cancel:'İptal',none:'Rakip bulunamadı. Bir dakika sonra tekrar dene.',conn:'Rakibe bağlanılıyor…',nconn:'Rakibe bağlanılamadı.',
   lb:'En iyi oyuncular',lbc:'Klasik',lbx:'Kaos',lbIn:'Sıralamayı görmek için giriş yap.',lbE:'Henüz dereceli oyun yok. İlk sen ol!',rate:'Puan',unr:'Bu oyun puana sayılmadı.',left:'Rakip bağlantısı koptu — sen kazandın.',gp:'oyun'}
 };
@@ -6399,19 +6399,45 @@ async function run(fn){if(busy||signingOut)return;busy=1;msg='';renderAcc();try{
 function sbi(){
   if(sb)return true;if(!window.supabase||!window.supabase.createClient)return false;
   try{sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){return false}
-  try{var q=new URLSearchParams((location.hash||'').replace(/^#/,'')+'&'+(location.search||'').replace(/^\?/,''));var er=q.get('error_description')||q.get('error');if(er){msg=tt('af')+': '+er;history.replaceState(null,'',location.pathname)}}catch(e){}
+  try{var q=new URLSearchParams((location.hash||'').replace(/^#/,'')+'&'+(location.search||'').replace(/^\?/,''));var er=q.get('error_description')||q.get('error');if(er){msg=/manual linking/i.test(er)?tt('noLink'):/already|linked/i.test(er)?tt('linkTaken'):tt('af')+': '+er;history.replaceState(null,'',location.pathname)}}catch(e){}
   try{if(/[?&]code=|access_token=/.test((location.search||'')+(location.hash||''))){msg=tt('wait');setTimeout(function(){if(!user&&msg===tt('wait')){msg='';renderAcc()}},8000)}}catch(e){}
   sb.auth.onAuthStateChange(function(ev,sess){
     var u=sess&&sess.user||null,prev=user&&user.id,ch=(u&&u.id)!==prev;user=u;
     if(u&&msg===tt('wait'))msg='';
-    if(ch){prof=null;lbRows=null;alFor=null;lastPushed='';if(!u)SRV.on=false;try{if(prev&&Q)cancel()}catch(e){}if(u)setTimeout(afterLogin,0);renderAll()}
+    if(ch){prof=null;lbRows=null;alFor=null;lastPushed='';if(!u)SRV.on=false;try{if(prev&&Q)cancel()}catch(e){}if(u)setTimeout(afterLogin,0);renderAll()}else if(u)renderAcc();
   });
   return true;
 }
 function redirect(){return location.origin+location.pathname}
 function guest(){return run(async function(){if(!sbi())return say(tt('off'));if(user)return;var r=await withTimeout(sb.auth.signInAnonymously());if(r.error){if(anonOff(r.error.message)){noAnon=1;say(tt('noAnon'))}else say(tt('af')+': '+r.error.message)}else{user=r.data.user;say('')}})}
-function google(){return run(async function(){if(!sbi())return say(tt('off'));try{if(user)await Promise.race([syncPush(true),sleep(2500)])}catch(e){}var r=await withTimeout(sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect(),queryParams:{prompt:'select_account'}}}));if(r.error)say(tt('af')+': '+r.error.message)})}
-function linkG(){return run(async function(){if(!sbi()||!user)return;var r=await withTimeout(sb.auth.linkIdentity({provider:'google',options:{redirectTo:redirect(),queryParams:{prompt:'select_account'}}}));if(r.error){var m=String(r.error.message||'');say(/already|exist|linked|identity/i.test(m)?tt('linkTaken'):tt('af')+': '+m)}})}
+function google(){return run(async function(){if(!sbi())return say(tt('off'));try{if(user)await Promise.race([syncPush(true),sleep(2500)])}catch(e){}try{if(user&&user.is_anonymous)localStorage.setItem('sbXfer',user.id)}catch(e){}var r=await withTimeout(sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect(),queryParams:{prompt:'select_account'}}}));if(r.error){try{localStorage.removeItem('sbXfer')}catch(e){}say(tt('af')+': '+r.error.message)}})}
+function askLink(){
+  if(busy||signingOut||document.getElementById('lkm'))return;
+  if(!document.getElementById('lkcss')){var st=document.createElement('style');st.id='lkcss';
+    st.textContent='#lkm{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:14px;background:rgba(5,3,14,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}'+
+    '#lkm .lkc{width:min(92vw,400px);max-height:92vh;overflow:auto;padding:24px 20px 18px;text-align:center;color:#ece8ff;background:linear-gradient(160deg,#1c1738,#0b0914 70%);border:1.5px solid #6a55d8;border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.6),0 0 40px rgba(118,86,209,.28);animation:lkp .3s cubic-bezier(.2,1.3,.4,1)}'+
+    '#lkm .lki{font-size:2.4rem;line-height:1;margin:0 0 8px}'+
+    '#lkm h3{font:700 1.15rem Unbounded,Manrope,system-ui,sans-serif;margin:0 0 10px}'+
+    '#lkm p{margin:0 0 10px;color:#c9c1ee;font-size:.95rem}'+
+    '#lkm p.lkw{padding:10px 12px;border-radius:12px;background:rgba(118,86,209,.18);border:1px solid rgba(155,130,240,.5);color:#f3efff;font-weight:700}'+
+    '#lkm .lkr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}'+
+    '#lkm button{border:1.5px solid #6a55d8;background:transparent;color:#ece8ff}'+
+    '#lkm button:hover:not(:disabled){background:#2a2250;color:#fff}'+
+    '#lkm button.lkg{background:linear-gradient(135deg,#8a6df0,#5532c4);border-color:#9b82f0;color:#fff}'+
+    '#lkm button.lkg:hover:not(:disabled){background:linear-gradient(135deg,#9b82f0,#6a43dc)}'+
+    '@keyframes lkp{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}'+
+    '@media(prefers-reduced-motion:reduce){#lkm .lkc{animation:none}}';
+    document.head.appendChild(st)}
+  var o=document.createElement('div');o.id='lkm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML='<div class="lkc"><div class="lki">🔗</div><h3>'+tt('lkT')+'</h3><p>'+tt('lkB')+'</p><p class="lkw">'+tt('lkW')+'</p><div class="lkr"><button type="button" class="lkn">'+tt('lkNo')+'</button><button type="button" class="lkg">'+tt('lkGo')+'</button></div></div>';
+  function kd(e){if(e.key==='Escape')close()}
+  function close(){document.removeEventListener('keydown',kd);o.remove()}
+  o.addEventListener('click',function(e){if(e.target===o)close()});
+  o.querySelector('.lkn').onclick=close;
+  o.querySelector('.lkg').onclick=function(){close();linkG()};
+  document.addEventListener('keydown',kd);document.body.appendChild(o);o.querySelector('.lkg').focus();
+}
+function linkG(){return run(async function(){if(!sbi()||!user)return;var r=await withTimeout(sb.auth.linkIdentity({provider:'google',options:{redirectTo:redirect(),queryParams:{prompt:'select_account'}}}));if(r.error){var m=String(r.error.message||'');say(/manual linking/i.test(m)?tt('noLink'):/already|exist|linked|identity/i.test(m)?tt('linkTaken'):tt('af')+': '+m)}})}
 async function signOut(){
   if(signingOut)return;signingOut=1;armOut=0;renderAcc();
   try{cancel()}catch(e){}
@@ -6467,10 +6493,11 @@ async function afterLogin(){
   if(!alive())return;
   /* local progress that belonged to another account must not leak into this one */
   try{var ow=localStorage.getItem('sbOwner');
-    if(ow&&ow!==uid&&window.VAULT){Object.keys(JSON.parse(VAULT.pack(true)).d).forEach(function(k){localStorage.removeItem(k)});lastPushed='';try{CRY.set(0)}catch(e){}try{renderWardrobe()}catch(e){}}
+    var xf=localStorage.getItem('sbXfer');if(ow&&ow!==uid&&xf!==ow&&window.VAULT){Object.keys(JSON.parse(VAULT.pack(true)).d).forEach(function(k){localStorage.removeItem(k)});lastPushed='';try{CRY.set(0)}catch(e){}try{renderWardrobe()}catch(e){}}
     localStorage.setItem('sbOwner',uid)}catch(e){}
   await loadWallet();if(!alive())return;
   try{await syncPull()}catch(e){}
+  try{localStorage.removeItem('sbXfer')}catch(e){}
   if(!alive())return;
   startPush();
 }
@@ -6668,7 +6695,7 @@ function ui(){
     var a=document.createElement('div');a.id='sba';a.className='pc sba';var l=document.createElement('div');l.id='sblb';l.className='pc sblb';
     prf.insertBefore(l,prf.firstChild);prf.insertBefore(a,prf.firstChild);
     a.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var k=b.dataset.s;
-      if(k==='guest')guest();else if(k==='google'||k==='switch')google();else if(k==='link')linkG();
+      if(k==='guest')guest();else if(k==='google'||k==='switch')google();else if(k==='link')askLink();
       else if(k==='out'){if(!armOut){armOut=1;renderAcc();setTimeout(function(){armOut=0;renderAcc()},4000)}else signOut()}});
     a.addEventListener('change',function(e){if(e.target.id==='sbName')saveName(e.target.value)});
     l.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;lbKind=b.dataset.k;lbRows=null;renderLb();loadLb()});
