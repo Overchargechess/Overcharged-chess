@@ -6486,6 +6486,8 @@ function ov(on,txt,head){
   if(!e){e=document.createElement('div');e.id='sbq';e.hidden=true;e.innerHTML='<div class="cd tcc"><h2 id="sbqH"></h2><p class="mu" id="sbqT"></p><div class="mmsp" aria-hidden="true"></div><div class="row"><button type="button" id="sbqX"></button></div></div>';document.body.appendChild(e);document.getElementById('sbqX').onclick=cancel}
   document.getElementById('sbqH').textContent=head||tt('s1');document.getElementById('sbqT').textContent=txt||'';document.getElementById('sbqX').textContent=tt('cancel');e.hidden=!on;
 }
+function setTxt(x){var e=document.getElementById('sbqT');if(e)e.textContent=x}
+function em(r){return r&&r.error?String(r.error.message||r.error).slice(0,80):''}
 function cancel(){var q=Q;Q=null;ov(0);if(q){q.stop=1;if(q.gid&&sb)sb.rpc('cancel_game',{p_gid:q.gid})}}
 async function find(kind,tc){
   if(Q)return;if(!sbi()){toast(esc(tt('off')));return}
@@ -6493,14 +6495,20 @@ async function find(kind,tc){
   var q=Q={stop:0,kind:kind,gid:null};ov(1,tt('sk')[kind]);
   var r;try{r=await sb.rpc('find_game',{p_kind:kind,p_tc:tc})}catch(e){r={error:e}}
   if(q.stop){if(r&&r.data&&r.data.status==='waiting')sb.rpc('cancel_game',{p_gid:r.data.id});return}
-  if(r.error||!r.data){Q=null;ov(0);toast(esc(tt('off')));return}
-  var g=r.data;q.gid=g.id;var t0=Date.now();
+  if(r.error||!r.data){Q=null;ov(0);toast(esc(tt('off')+' ['+em(r)+']'));return}
+  var g=r.data;q.gid=g.id;var t0=Date.now(),tf=Date.now();
   while(!q.stop&&g.status==='waiting'){
     if(Date.now()-t0>120000){cancel();toast(esc(tt('none')));return}
     await sleep(2000);if(q.stop)return;
-    var p;try{p=await sb.rpc('poll_game',{p_gid:g.id})}catch(e){continue}
-    if(p.error||!p.data)continue;g=p.data;
-    if(g.status==='cancelled'){cancel();toast(esc(tt('none')));return}
+    var p;try{p=await sb.rpc('poll_game',{p_gid:g.id})}catch(e){p={error:e}}
+    if(q.stop)return;
+    if(p.error){setTxt('⚠ '+em(p))}
+    else if(p.data){g=p.data;q.gid=g.id;if(g.status==='cancelled'){cancel();toast(esc(tt('none')));return}}
+    if(g.status==='waiting'&&Date.now()-tf>6000){      /* look for other searchers again: covers two players pressing at the same moment */
+      tf=Date.now();var f;try{f=await sb.rpc('find_game',{p_kind:kind,p_tc:tc})}catch(e){f={error:e}}
+      if(q.stop){if(f&&f.data&&f.data.status==='waiting')sb.rpc('cancel_game',{p_gid:f.data.id});return}
+      if(f.error)setTxt('⚠ '+em(f));else if(f.data){g=f.data;q.gid=g.id}
+    }
   }
   if(q.stop)return;Q=null;ov(0);start(g);
 }
@@ -6513,15 +6521,16 @@ function start(g){
   var mine=g.p1===user.id,white=g.p1_white?mine:!mine,me=white?1:0,host=mine,chaos=g.kind==='chaos';
   try{closeNet()}catch(e){}
   var ch=sb.channel('cc-game-'+g.id,{config:{broadcast:{self:false},presence:{key:user.id}}});
-  var conn={open:false,send:function(o){if(conn.open)ch.send({type:'broadcast',event:'m',payload:o})},close:function(){conn.open=false;clearInterval(reqT);clearTimeout(absT);clearTimeout(failT);try{sb.removeChannel(ch)}catch(e){}}};
-  var S={id:g.id,kind:g.kind,reported:0},started=0,oppSeen=0,opp=0,reqT=null,absT=null,failT=null;
+  var conn={open:false,send:function(o){if(conn.open)ch.send({type:'broadcast',event:'m',payload:o})},close:function(){conn.open=false;clearInterval(reqT);clearTimeout(absT);clearTimeout(failT);clearTimeout(hostT);try{sb.removeChannel(ch)}catch(e){}}};
+  var S={id:g.id,kind:g.kind,reported:0},started=0,oppSeen=0,opp=0,reqT=null,absT=null,failT=null,hostT=null,lastSt='init';
   function mineG(){return G&&G.sb===S}
   if(host){
     G={mode:'net',code:'',host:1,hw:me,sb:S,conn:conn,pl:{w:me?1:'',b:me?'':1},me:me,view:me,cmsg:1};
     setS(chaos?chInit(g.tc):init(0,g.tc));started=1;show(1);draw();
+    hostT=setTimeout(function(){if(!oppSeen)toast(esc(tt('nconn')+' ['+lastSt+']'))},40000);
   }else{
     ov(1,'',tt('conn'));
-    failT=setTimeout(function(){if(!started){ov(0);try{conn.close()}catch(e){}toast(esc(tt('nconn')))}},25000);
+    failT=setTimeout(function(){if(!started){ov(0);try{conn.close()}catch(e){}toast(esc(tt('nconn')+' ['+lastSt+']'))}},25000);
   }
   ch.on('broadcast',{event:'m'},function(m){
     var d=m&&m.payload;if(!d)return;
@@ -6546,6 +6555,7 @@ function start(g){
     var s=cloneS(G.s);s.over={l:me?0:1};s.n++;setS(s);push();draw();toast(esc(tt('left')));
   }
   ch.subscribe(function(st){
+    lastSt=st;if(!host&&!started)setTxt(tt('conn')+' ['+st+']');
     if(st==='SUBSCRIBED'){conn.open=true;try{ch.track({u:user.id})}catch(e){}
       if(!host){var ask=function(){ch.send({type:'broadcast',event:'m',payload:{t:'req'}})};ask();reqT=setInterval(function(){if(started)clearInterval(reqT);else ask()},1500)}
       else if(started&&oppSeen)push()}
