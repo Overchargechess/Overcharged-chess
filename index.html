@@ -6396,8 +6396,8 @@ function sbi(){
 }
 function redirect(){return location.origin+location.pathname}
 async function guest(){if(!sbi())return say(tt('off'));var r=await sb.auth.signInAnonymously();if(r.error)say(tt('af')+': '+r.error.message);else{user=r.data.user;say('')}}
-async function google(){if(!sbi())return say(tt('off'));var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect()}});if(r.error)say(tt('af')+': '+r.error.message)}
-async function linkG(){if(!sbi()||!user)return;var r=await sb.auth.linkIdentity({provider:'google',options:{redirectTo:redirect()}});if(r.error)say(tt('af')+': '+r.error.message)}
+async function google(){if(!sbi())return say(tt('off'));var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect(),queryParams:{prompt:'select_account'}}});if(r.error)say(tt('af')+': '+r.error.message)}
+async function linkG(){if(!sbi()||!user)return;var r=await sb.auth.linkIdentity({provider:'google',options:{redirectTo:redirect(),queryParams:{prompt:'select_account'}}});if(r.error)say(tt('af')+': '+r.error.message)}
 async function signOut(){if(!sb)return;try{await sb.auth.signOut()}catch(e){}user=null;prof=null;armOut=0;renderAll()}
 async function ensureAuth(){if(user)return true;if(!sbi())return false;var r=await sb.auth.signInAnonymously();if(r.error){toast(esc(tt('af')+': '+r.error.message));return false}user=r.data.user;setTimeout(afterLogin,0);return true}
 async function loadProf(){try{var r=await sb.from('profiles').select('*').eq('id',user.id).single();if(r.data){prof=r.data;renderAll()}}catch(e){}}
