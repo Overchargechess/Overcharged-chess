@@ -814,7 +814,30 @@ body:not(.hasTabs) #cry{display:none}
 .rxg.hi{--g:rgba(255,150,0,.55)}.rxg.mx{--g:rgba(255,40,20,.8);animation:rxgp .5s ease-in-out infinite alternate}
 @keyframes rxgp{from{filter:brightness(1)}to{filter:brightness(1.4)}}
 @media(prefers-reduced-motion:reduce){.rxg.mx{animation:none}}
-</style></head><body>
+</style><style id="fullwidth-override">
+/* Stretch all screens/tabs to the full window width */
+.w,.rs,.pl-menu,#home,#prf,.cfw,.wd,#qv .qin,
+#lob .ai-scr,#lob .code-scr,#lob .duo-scr,#lob .ch-scr{max-width:none!important;width:100%!important}
+#tabs{max-width:none!important;left:12px!important;right:12px!important}
+body{padding-left:max(14px,env(safe-area-inset-left))!important;padding-right:max(14px,env(safe-area-inset-right))!important}
+/* keep the chess board square and inside the screen height on landscape monitors */
+#bd{max-width:min(100%,calc(100vh - 220px))!important;margin-left:auto!important;margin-right:auto!important}
+
+/* Learn + Settings tabs: fill the screen down to the bottom menu */
+#tu:not([hidden]),#cfg:not([hidden]){display:flex;flex-direction:column}
+#tur{display:flex;flex-direction:column;flex:1}
+#tur>.lnx{flex:1}
+#tur .lm-list{flex:1}
+#tur .lm-list .lm-it{flex:1 1 auto;max-height:110px}
+#cfg>.cfw{flex:1;display:flex;flex-direction:column}
+#home .hm-hero{flex:1 1 auto}
+#lob .pl-menu .pl-card{flex:1 1 auto;max-height:210px}
+/* skin preview sheet: full width, at least half the screen tall */
+#wsh .ws-sh{max-width:none!important;width:100%!important;min-height:50vh;display:flex;flex-direction:column}
+#wsh .ws-sh .ws-hero{flex:1 1 auto;min-height:236px}
+#wd .wd-ls{flex:1;justify-content:space-between}
+</style>
+</head><body>
 <div class="w">
 
 <h1 data-i18n="title">Шахматы Перегрузка</h1>
@@ -7518,5 +7541,13 @@ window.SB={find:find,findF:findF,tt:tt,pick:pick,onEnd:onEnd,cancel:cancel,user:
 ui();
 })();
 
+</script>
+<script>
+/* make Learn / Settings reach the bottom menu */
+(function(){function fit(){try{var n=document.getElementById('tabs');if(!n)return;var navTop=n.getBoundingClientRect().top;
+[document.getElementById('tur'),document.querySelector('#cfg>.cfw'),document.getElementById('home'),document.querySelector('#wd .wd'),document.querySelector('#lob .pl-menu')].forEach(function(el){
+if(!el||el.offsetParent===null)return;var t=el.getBoundingClientRect().top+scrollY;
+el.style.minHeight=Math.max(0,navTop-t-4)+'px'})}catch(e){}}
+addEventListener('resize',fit);addEventListener('load',fit);setInterval(fit,400);fit()})();
 </script>
 </body></html>
