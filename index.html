@@ -801,7 +801,7 @@ body:not(.hasTabs) #cry{display:none}
 .sb-tb{display:flex;gap:6px}.sb-tb button.on{background:var(--fg);color:var(--bg)}
 .sb-ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.sb-ls li{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:10px}.sb-ls li.me{background:rgba(120,200,255,.16)}.sb-ls i{font-style:normal;width:1.6em;color:var(--mu);font-weight:700}.sb-ls span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb-ls b{font-variant-numeric:tabular-nums}
 .ch-hero.rx{margin:4px 0 10px;aspect-ratio:760/561;border-radius:28px}.ch-hero.rx img{-webkit-mask-image:none;mask-image:none;object-fit:cover}
-.rxrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rxrow>#kt,.rxrow>#kb{margin:0}#rxktRow{margin:0 0 8px}#rxkbRow{margin:8px 0 0}
+.chrow{display:flex;align-items:center;gap:10px}.chrow.kt{margin:0 0 8px}.chrow.kb{margin:8px 0 0}.chrow>.k{margin:0;flex:none}.chd{flex:1;min-width:0;font-size:12px;line-height:1.3;text-align:left}.chd[hidden]{display:none}.rxd{flex-basis:100%;font-size:12px;line-height:1.3}.rxd[hidden]{display:none}.rxrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rxrow>#kt,.rxrow>#kb{margin:0}#rxktRow{margin:0 0 8px}#rxkbRow{margin:8px 0 0}
 .rxg{--g:rgba(0,229,230,.38);position:relative;display:flex;align-items:center;gap:7px;margin:0 6px;padding:4px 10px 4px 7px;border-radius:11px;background:linear-gradient(180deg,#6b757d 0%,#363e45 38%,#262c32 62%,#444d55 100%);border:1px solid #0c1114;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 12px var(--g),0 2px 5px rgba(0,0,0,.5);opacity:.82;transition:box-shadow .3s,opacity .3s}
 .rxg.me{opacity:1}
 .rxg::before,.rxg::after{content:"";position:absolute;top:24%;bottom:24%;width:5px;border-radius:3px;background:linear-gradient(#12e4ea,#0a8f96);box-shadow:0 0 7px #19f0f5}
@@ -1375,7 +1375,8 @@ function rxG(s){
    row=document.createElement('div');row.className='rxrow';row.id='rx'+k+'Row';
    el.parentNode.insertBefore(row,el);row.appendChild(el)}
   g=row.querySelector('.rxg');
-  if(!s||!s.rx){if(g)g.hidden=true;return}
+  let d=row.querySelector('.rxd');
+  if(!s||!s.rx){if(g)g.hidden=true;if(d)d.hidden=true;return}
   if(!g){
    g=document.createElement('div');g.className='rxg';
    g.innerHTML='<svg class="rxi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#20262b" stroke="#8f9aa3" stroke-width="1.2"/><circle cx="12" cy="12" r="9.4" fill="#f5b800"/><g fill="#2b2006"><path d="M8.5 5.938A7 7 0 0 1 15.5 5.938L13.1 10.095A2.2 2.2 0 0 0 10.9 10.095Z"/><path transform="rotate(120 12 12)" d="M8.5 5.938A7 7 0 0 1 15.5 5.938L13.1 10.095A2.2 2.2 0 0 0 10.9 10.095Z"/><path transform="rotate(240 12 12)" d="M8.5 5.938A7 7 0 0 1 15.5 5.938L13.1 10.095A2.2 2.2 0 0 0 10.9 10.095Z"/><circle cx="12" cy="12" r="1.5"/></g></svg><div class="rxb">'+RXG_C.map(c=>'<i style="--c:'+c+'"></i>').join('')+'</div><span class="rxl"></span>';
@@ -1388,6 +1389,10 @@ function rxG(s){
   g.querySelector('.rxl').textContent=((lk>0?'🔒'+lk:'')+((s.rx.hx&&s.rx.hx[hi])?' ⚡+1':'')).trim();
   g.querySelectorAll('.rxb i').forEach((x,n)=>{x.title=t(n<5?'rxF'+(n+1):'rxOver',{n:Math.round(rxPen(s.tc)/1000)})});
   g.title=v+'/'+RXMAX;
+  if(!d){d=document.createElement('div');d.className='rxd';row.prepend(d)}
+  d.hidden=false;const nc=Math.min(RXMAX,v+1),ru=typeof LANG==='undefined'||LANG==='ru';
+  const txt=(ru?'Следующее ухудшение: ':'Next penalty: ')+(nc<RXMAX?t('rxF'+nc,{n:Math.round(rxPen(s.tc)/1000)}):t('rxOver'))+(lk>0?' · '+(ru?'способности заблокированы, ходов: ':'abilities locked, turns: ')+lk:'')+((s.rx.hx&&s.rx.hx[hi])?' · '+t('rxF4'):'');
+  if(d.textContent!==txt)d.textContent=txt;
  })}
 const RXWHO={ru:['Вы','Соперник','Компьютер','Белые','Чёрные'],en:['You','Opponent','Computer','White','Black'],tr:['Sen','Rakip','Bilgisayar','Beyaz','Siyah'],fr:['Vous','Adversaire','Ordinateur','Blancs','Noirs'],de:['Du','Gegner','Computer','Weiß','Schwarz'],es:['Tú','Rival','Ordenador','Blancas','Negras'],it:['Tu','Avversario','Computer','Bianco','Nero'],pt:['Você','Oponente','Computador','Brancas','Pretas'],zh:['你','对手','电脑','白方','黑方'],ja:['あなた','相手','コンピューター','白','黒'],ko:['나','상대','컴퓨터','백','흑'],ar:['أنت','الخصم','الكمبيوتر','الأبيض','الأسود'],hi:['आप','प्रतिद्वंद्वी','कंप्यूटर','सफेद','काला']};
 /* who owns a complication: "You"/"Opponent"/"Computer" in AI & online games, "White"/"Black" in local play; i=1 means white */
@@ -2351,7 +2356,43 @@ function rimMat(m,w){if(!m||m.userData.rim)return;if(m.userData.neon&&m.isMeshPh
  m.onBeforeCompile=(sh,r)=>{if(prev)prev.call(m,sh,r);
   sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n{float rm_=1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.);gl_FragColor.rgb=mix(gl_FragColor.rgb,'+col+',.4*smoothstep(.62,.96,rm_));}')};
  m.customProgramCacheKey=function(){return (pk?pk.call(m):'')+'|rim'+(w?1:0)};m.needsUpdate=true}
-function mk(t,w){const g=mk0(t,w);
+/* ===== свои 3D-модели (.glb) ===== */
+const UM={map:{},busy:0};
+const umFrame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+function umMake(t,w){const src=UM.map[t];if(!src)return null;
+ const g=new THREE.Group(),o=src.clone(true),m=new THREE.MeshStandardMaterial();
+ if(!w){const c=new Map();o.traverse(x=>{if(!x.isMesh)return;const d=a=>{if(!c.has(a)){const b=a.clone();if(b.color)b.color.multiplyScalar(.35);c.set(a,b)}return c.get(a)};x.material=Array.isArray(x.material)?x.material.map(d):d(x.material)});o.rotation.y+=Math.PI}
+ g.add(o);const nb=NB;NB=1;try{return fin(g,m,t,w)}finally{NB=nb}}
+function umLib(){return THREE.GLTFLoader?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('нет связи с интернетом'))};document.head.appendChild(s)})}
+async function umLoad(file,t,say){
+ if(UM.busy)return;UM.busy=1;
+ try{
+  if(!/\.glb$/i.test(file.name))throw new Error('нужен файл .glb');
+  if(file.size>80*1048576)throw new Error('файл больше 80 МБ');
+  say('Читаю файл…');await umLib();const buf=await file.arrayBuffer();
+  say('Разбираю модель…');await umFrame();await umFrame();
+  const gltf=await new Promise((ok,no)=>new THREE.GLTFLoader().parse(buf,'',ok,no)),root=gltf.scene;
+  let tri=0;const tex=new Set();
+  root.traverse(x=>{if(!x.isMesh)return;if(x.isSkinnedMesh)throw new Error('модели со скелетом пока не поддерживаются');
+   const g=x.geometry;tri+=(g.index?g.index.count:g.attributes.position.count)/3;x.castShadow=false;x.raycast=THREE.Mesh.prototype.raycast;
+   [].concat(x.material).forEach(m=>Object.values(m).forEach(v=>{if(v&&v.isTexture){v.encoding=THREE.LinearEncoding;tex.add(v)}}))});
+  if(tri>60000)throw new Error('слишком много полигонов: '+Math.round(tri)+' (максимум 60000). Упростите модель в Blender (Decimate)');
+  let n=0;for(const x of tex){say('Текстуры: '+(++n)+' из '+tex.size);await umFrame();const i=x.image;
+   if(i&&Math.max(i.width,i.height)>1024){const k=1024/Math.max(i.width,i.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);if(i.close)i.close();x.image=c;x.needsUpdate=true}}
+  const box=new THREE.Box3().setFromObject(root),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+  const k=Math.min(({P:.7,R:.85,N:.95,B:1.05,Q:1.2,K:1.3})[t]/(sz.y||1),.8/(Math.max(sz.x,sz.z)||1));
+  root.position.set(-c.x*k,-box.min.y*k,-c.z*k);root.scale.multiplyScalar(k);
+  const wrap=new THREE.Group();wrap.add(root);UM.map[t]=wrap;R3.reskin();draw();
+  say('Готово. Треугольников: '+Math.round(tri))
+ }catch(e){say('Не получилось: '+(e&&e.message||'файл повреждён'))}finally{UM.busy=0}}
+function umUI(){const h=document.getElementById('wd');if(!h)return;const d=document.createElement('div');d.className='cd';
+ d.innerHTML='<h2>Своя 3D-модель</h2><p class="mu">Файл .glb до 80 МБ. Видна только вам в 3D-режиме и пропадает после перезагрузки.</p><div class="row"><select aria-label="Фигура"><option value="P">Пешка</option><option value="R">Ладья</option><option value="N">Конь</option><option value="B">Слон</option><option value="Q">Ферзь</option><option value="K">Король</option></select><input type="file" accept=".glb" style="width:100%;text-transform:none;letter-spacing:0"><button type="button">Убрать модели</button></div><p class="mu" role="status"></p>';
+ const [sel,inp,btn]=d.querySelectorAll('select,input,button'),st=d.querySelector('[role=status]'),say=x=>st.textContent=x;
+ inp.onchange=()=>{const f=inp.files[0];inp.value='';if(f)umLoad(f,sel.value,say)};
+ btn.onclick=()=>{UM.map={};try{R3.reskin();draw()}catch(e){}say('Вернул стандартные фигуры')};h.prepend(d)}
+setTimeout(umUI,0);
+
+function mk(t,w){const u=umMake(t,w);if(u)return u;const g=mk0(t,w);
  try{g.traverse(o=>{if(o.isMesh&&o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>rimMat(m,w))})}catch(e){}
  return g}
 function mk0(t,w){if(SKIN=='med'&&MEDB[t]){const p=medPiece(t,w);if(p)return p;return MEDB[t](w)}if(SKIN=='ceramic'){const p=medPiece(t,w,w2=>mkCer(t,w2));if(p)return p;return mkCer(t,w)}if(SKIN=='metal'){const p=medPiece(t,w,w2=>mkMetal(t,w2));if(p)return p;return mkMetal(t,w)}const p=medPiece(t,w,CLB(t));if(p)return p;return mkCls(t,w)}
@@ -5288,7 +5329,13 @@ const tk=()=>G.s&&!G.s.over&&!G.st.end&&(G.mode=='loc'||G.mode=='ai'||(G.mode=='
 const fm=ms=>{if(ms>=1e11)return'∞';ms=Math.max(0,Math.ceil(ms/1000));return(ms/60|0)+':'+String(ms%60).padStart(2,'0')};
 const rem=c=>G.s.tm[c]-(tk()&&(G.s.w?0:1)==c?Date.now()-G.t0:0);
 function flag(c){const s=cloneS(G.s);s.tm[c]=0;s.over={l:c?0:1,t:1};s.n++;setS(s);if(G.mode=='net')push();draw()}
-function clk(){if(!G.s)return;const top=G.view?1:0;
+function chClockDesc(){const ev=G.s&&(reviewing()?G.hist[G.hi]:G.s).ch;const txt=ev&&ev.ev?t('chEvD_'+ev.ev):'';
+ for(const id of['kt','kb']){const k=document.getElementById(id);if(!k)continue;let d=document.getElementById('chd-'+id);
+  if(!d){if(!txt)continue;d=document.createElement('div');d.id='chd-'+id;d.className='chd'}
+  if(txt&&!k.parentNode.classList.contains('chrow')){const r=document.createElement('div');r.className='chrow '+id;k.before(r);r.append(k)}
+  if(txt&&k.nextElementSibling!==d)k.after(d);
+  if(d.textContent!==txt)d.textContent=txt;d.hidden=!txt}}
+function clk(){if(!G.s)return;try{chClockDesc()}catch(e){}const top=G.view?1:0;
  if(reviewing()){const s=G.hist[G.hi];
   for(const[id,c]of[['#kt',top],['#kb',1-top]]){const e=$(id),r=s.tm[c];e.textContent=(c?t('black')+' ':t('white')+' ')+fm(r);e.className='k'+(r<30000?' lo':'')}
   return}
@@ -5302,6 +5349,8 @@ function go(a){if(cfmAsk(a))return;const s=G.s,p=s.b[a.f];
   o.onclick=e=>{const b=e.target.closest('.pp');if(b){o.hidden=1;a.p=b.dataset.t;go2(a)}};return}
  go2(a)}
 
+I18N.ru.chEvD_ov='Перегруз энергии: 7 полуходов обычный ход даёт фигуре 2 заряда вместо 1';I18N.en.chEvD_ov='For 7 half-moves a normal move gives 2 charge instead of 1';
+I18N.ru.chEvD_qt='По несколько фигур каждой стороны (кроме королей) переносятся на другие клетки';I18N.en.chEvD_qt='Several pieces of each side (not kings) are moved to other squares';
 function chaosChip(s){let e=document.getElementById('chBn');if(!s||!s.ch){if(e)e.classList.remove('on');return}
  if(!e){e=document.createElement('div');e.id='chBn';document.body.appendChild(e)}
  const c=s.ch;let txt;if(c.ev){const rem=Math.max(0,c.at+CHP-s.n);txt='🔥 '+t('chEv_'+c.ev)+' · '+rem}else{const nx=CHP-s.n%CHP;txt='🔥 '+t('chNext',{n:nx})}
@@ -7544,7 +7593,7 @@ ui();
 </script>
 <script>
 /* make Learn / Settings reach the bottom menu */
-(function(){function fit(){try{var n=document.getElementById('tabs');if(!n)return;var navTop=n.getBoundingClientRect().top;
+(function(){function fit(){if(document.hidden)return;try{var n=document.getElementById('tabs');if(!n)return;var navTop=n.getBoundingClientRect().top;
 [document.getElementById('tur'),document.querySelector('#cfg>.cfw'),document.getElementById('home'),document.querySelector('#wd .wd'),document.querySelector('#lob .pl-menu')].forEach(function(el){
 if(!el||el.offsetParent===null)return;var t=el.getBoundingClientRect().top+scrollY;
 el.style.minHeight=Math.max(0,navTop-t-4)+'px'})}catch(e){}}
